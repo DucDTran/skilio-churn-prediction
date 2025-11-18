@@ -1,0 +1,31 @@
+{
+  "Decision Tree": {
+    "decisiontreeclassifier__max_depth": 5,
+    "decisiontreeclassifier__min_samples_leaf": 50
+  },
+  "Random Forest": {
+    "randomforestclassifier__n_estimators": 100,
+    "randomforestclassifier__max_depth": 7,
+    "randomforestclassifier__max_features": 0.5,
+    "randomforestclassifier__min_samples_leaf": 10
+  },
+  "ExtraTrees": {
+    "extratreesclassifier__n_estimators": 300,
+    "extratreesclassifier__max_features": 0.5,
+    "extratreesclassifier__min_samples_leaf": 20
+  },
+  "AdaBoost": {
+    "adaboostclassifier__n_estimators": 100,
+    "adaboostclassifier__learning_rate": 0.1,
+    "adaboostclassifier__estimator__max_depth": 3
+  },
+  "XGBoost": {
+    "xgbclassifier__n_estimators": 100,
+    "xgbclassifier__learning_rate": 0.2,
+    "xgbclassifier__max_depth": 3,
+    "xgbclassifier__subsample": 0.8,
+    "xgbclassifier__colsample_bytree": 1.0,
+    "xgbclassifier__gamma": 0.3,
+    "xgbclassifier__scale_pos_weight": 3
+  }
+}
