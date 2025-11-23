@@ -9,13 +9,13 @@ from typing import List
 class ExperimentConfig:
     data_path: Path = Path("data/raw/user_data.xlsx")
     artifacts_dir: Path = Path("artifacts")
-    random_state: int = 42
+    random_state: int = 84
     train_ratio: float = 0.7
     val_ratio: float = 0.15
     test_ratio: float = 0.15
     stratify: bool = True
     optuna_trials: int = 10
-    top_k_fraction: float = 0.2
+    top_k_fraction: float = 0.25
     calibration_bins: int = 10
     shap_max_display: int = 15
     models_to_tune: List[str] = field(

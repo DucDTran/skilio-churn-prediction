@@ -77,7 +77,7 @@ def tune_tree_models(
         },
     }
 
-    cv = StratifiedKFold(n_splits=3, shuffle=True, random_state=random_state)
+    cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=random_state)
     tuned_models = {}
     best_params = {}
 

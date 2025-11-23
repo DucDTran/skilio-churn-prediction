@@ -27,7 +27,7 @@ def build_linear_preprocessor(
 
     process_skewed = Pipeline(
         steps=[
-            ("log_transform", FunctionTransformer(_safe_log_transform)),
+            ("log_transform", FunctionTransformer(_safe_log_transform, feature_names_out="one-to-one")),
             ("scaler", StandardScaler()),
         ]
     )

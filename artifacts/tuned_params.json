@@ -1,18 +1,18 @@
 {
   "Decision Tree": {
-    "decisiontreeclassifier__max_depth": 5,
+    "decisiontreeclassifier__max_depth": 7,
     "decisiontreeclassifier__min_samples_leaf": 50
   },
   "Random Forest": {
     "randomforestclassifier__n_estimators": 100,
-    "randomforestclassifier__max_depth": 7,
+    "randomforestclassifier__max_depth": 15,
     "randomforestclassifier__max_features": 0.5,
-    "randomforestclassifier__min_samples_leaf": 10
+    "randomforestclassifier__min_samples_leaf": 50
   },
   "ExtraTrees": {
-    "extratreesclassifier__n_estimators": 300,
+    "extratreesclassifier__n_estimators": 500,
     "extratreesclassifier__max_features": 0.5,
-    "extratreesclassifier__min_samples_leaf": 20
+    "extratreesclassifier__min_samples_leaf": 50
   },
   "AdaBoost": {
     "adaboostclassifier__n_estimators": 100,
@@ -20,12 +20,12 @@
     "adaboostclassifier__estimator__max_depth": 3
   },
   "XGBoost": {
-    "xgbclassifier__n_estimators": 100,
-    "xgbclassifier__learning_rate": 0.2,
-    "xgbclassifier__max_depth": 3,
-    "xgbclassifier__subsample": 0.8,
-    "xgbclassifier__colsample_bytree": 1.0,
-    "xgbclassifier__gamma": 0.3,
+    "xgbclassifier__n_estimators": 300,
+    "xgbclassifier__learning_rate": 0.01,
+    "xgbclassifier__max_depth": 5,
+    "xgbclassifier__subsample": 0.9,
+    "xgbclassifier__colsample_bytree": 0.9,
+    "xgbclassifier__gamma": 0.1,
     "xgbclassifier__scale_pos_weight": 3
   }
 }

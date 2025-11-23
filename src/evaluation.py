@@ -61,6 +61,58 @@ def find_threshold_maximizing_f1(y_true, y_prob) -> ThresholdSelection:
     )
 
 
+def find_threshold_maximizing_recall(y_true, y_prob) -> ThresholdSelection:
+    precision, recall, thresholds = precision_recall_curve(y_true, y_prob)
+    thresholds = np.append(thresholds, 1.0)
+    idx = np.nanargmax(recall)
+    return ThresholdSelection(
+        threshold=float(thresholds[idx]),
+        metric_name="recall",
+        metric_value=float(recall[idx]),
+    )
+
+
+def find_threshold_with_min_recall(
+    y_true,
+    y_prob,
+    min_recall: float = 0.90,
+    optimize_for: str = "f1",
+) -> ThresholdSelection:
+    precision, recall, thresholds = precision_recall_curve(y_true, y_prob)
+    thresholds = np.append(thresholds, 1.0)
+
+    # Filter thresholds that meet minimum recall requirement
+    valid_mask = recall >= min_recall
+
+    if not valid_mask.any():
+        # If no threshold meets the requirement, return the one with highest recall
+        idx = np.nanargmax(recall)
+        return ThresholdSelection(
+            threshold=float(thresholds[idx]),
+            metric_name="recall",
+            metric_value=float(recall[idx]),
+        )
+
+    # Among valid thresholds, optimize for the specified metric
+    if optimize_for == "f1":
+        f1_scores = (2 * precision * recall) / (precision + recall + 1e-9)
+        valid_f1 = np.where(valid_mask, f1_scores, -np.inf)
+        idx = np.nanargmax(valid_f1)
+        metric_value = float(f1_scores[idx])
+    elif optimize_for == "precision":
+        valid_precision = np.where(valid_mask, precision, -np.inf)
+        idx = np.nanargmax(valid_precision)
+        metric_value = float(precision[idx])
+    else:
+        raise ValueError(f"optimize_for must be 'f1' or 'precision', got {optimize_for}")
+
+    return ThresholdSelection(
+        threshold=float(thresholds[idx]),
+        metric_name=f"{optimize_for}_with_min_recall_{min_recall}",
+        metric_value=metric_value,
+    )
+
+
 def confusion_at_threshold(y_true, y_prob, threshold: float) -> np.ndarray:
     y_hat = (y_prob >= threshold).astype(int)
     return confusion_matrix(y_true, y_hat, labels=[0, 1])

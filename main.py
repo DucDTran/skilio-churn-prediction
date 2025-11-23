@@ -11,7 +11,7 @@ from src.data_prep import prepare_data
 from src.evaluation import (
     compute_simple_baseline_metrics,
     evaluate_at_threshold,
-    find_threshold_maximizing_f1,
+    find_threshold_with_min_recall,
     plot_calibration,
     plot_confusion,
     plot_lift_gain,
@@ -100,12 +100,12 @@ def main() -> None:
         json.dumps(tuned_params, indent=2)
     )
 
-    final_model_name = "XGBoost"
+    final_model_name = "Logistic Regression"
     final_model = tuned_models.get(final_model_name) or baseline_models[final_model_name]
 
     logger.info(f"Selecting operating threshold on validation set for {final_model_name}")
     val_probs = final_model.predict_proba(data_bundle.X_val)[:, 1]
-    threshold_selection = find_threshold_maximizing_f1(data_bundle.y_val, val_probs)
+    threshold_selection = find_threshold_with_min_recall(data_bundle.y_val, val_probs, min_recall=0.90, optimize_for="f1")
 
     test_probs = final_model.predict_proba(data_bundle.X_test)[:, 1]
     classification_metrics = evaluate_at_threshold(
